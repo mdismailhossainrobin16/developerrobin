@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>অ্যাডমিন প্যানেল — Khaled</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+<style>
+:root{--bg:#f8fafc;--blue:#2563eb;--blue-hover:#1d4ed8;--cyan:#06b6d4;--violet:#7c3aed;--slate-950:#090d16;--slate-900:#0f172a;--slate-800:#1e293b;--slate-700:#334155;--slate-600:#475569;--slate-500:#64748b;--slate-400:#94a3b8;--slate-300:#cbd5e1;--slate-200:#e2e8f0;--slate-100:#f1f5f9;--slate-50:#f8fafc;--emerald:#10b981;--amber:#f59e0b;--red:#ef4444;--shadow-sm:0 2px 8px rgba(15,23,42,.06);--shadow:0 10px 30px -10px rgba(15,23,42,.15);--shadow-lg:0 25px 50px -12px rgba(15,23,42,.18);--grad:linear-gradient(135deg,var(--blue),var(--cyan),var(--violet));--bn-font:'Hind Siliguri','Noto Sans Bengali',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;font-family:var(--bn-font)}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--slate-800);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+h1,h2,h3{color:var(--slate-900);line-height:1.3;font-weight:700}
+.logo{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:24px;color:var(--slate-900)}.logo span{color:var(--blue)}
+.gradient-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:12px;font-weight:600;font-size:15px;cursor:pointer;border:none;transition:all .25s;white-space:nowrap}
+.btn:disabled{opacity:.6;pointer-events:none}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 10px 25px -8px rgba(37,99,235,.55)}.btn-primary:hover{background:var(--blue-hover);transform:translateY(-2px)}
+.btn-outline{background:#fff;color:var(--slate-900);border:1.5px solid var(--slate-200)}.btn-outline:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:#dc2626}
+.sm{padding:7px 13px;font-size:13px;border-radius:10px}
+.card{background:#fff;border:1px solid var(--slate-200);border-radius:20px;box-shadow:var(--shadow-sm);padding:24px;margin-bottom:20px}
+.card h3{font-size:18px;margin-bottom:6px}.card p.d{color:var(--slate-500);font-size:14px;margin-bottom:16px}
+.field{margin-bottom:14px}.field label{display:block;font-size:14px;font-weight:600;margin-bottom:6px;color:var(--slate-700)}
+.field small{display:block;color:var(--slate-500);font-size:12px;margin-top:4px}
+.field input:not([type=file]):not([type=color]),.field textarea{width:100%;padding:12px 14px;border:1.5px solid var(--slate-200);border-radius:10px;font-size:15px;background:var(--slate-50);transition:all .2s}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.1)}
+.field textarea{resize:vertical;min-height:90px}
+.clr{width:100%;height:46px;border:1.5px solid var(--slate-200);border-radius:10px;padding:4px;background:#fff;cursor:pointer}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.fg .full{grid-column:1/-1}
+.imgf{display:flex;gap:12px;align-items:center}.imgf img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--slate-200);border:1px solid var(--slate-200);flex-shrink:0}
+.imgc{flex:1;display:flex;gap:8px;flex-wrap:wrap}.imgc input[data-pv]{flex:1;min-width:140px}
+.icf{display:flex;gap:10px;align-items:center}.icp{width:46px;height:46px;border-radius:12px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:18px;flex-shrink:0}.icf input{flex:1}
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at top right,rgba(124,58,237,.12),transparent 50%),radial-gradient(ellipse at bottom left,rgba(6,182,212,.12),transparent 50%),var(--bg)}
+.lbox{width:100%;max-width:420px;background:#fff;border:1px solid var(--slate-200);border-radius:24px;box-shadow:var(--shadow-lg);padding:34px}
+.lbox .logo{display:block;text-align:center;font-size:30px}.lbox p.s{text-align:center;color:var(--slate-500);margin:6px 0 24px}
+.err{color:var(--red);font-size:14px;margin:4px 0 10px;min-height:20px}.lnk{background:none;border:none;color:var(--blue);font-weight:600;cursor:pointer;font-size:14px;margin-top:14px;display:block;width:100%}
+/* app */
+.app{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:#fff;border-right:1px solid var(--slate-200);display:flex;flex-direction:column;padding:20px 14px;z-index:60}
+.brand{padding:4px 10px 18px}.brand small{display:block;color:var(--slate-500);font-size:13px}
+#nav{flex:1;overflow:auto;display:flex;flex-direction:column;gap:3px}
+.nv{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border-radius:12px;border:none;background:none;color:var(--slate-600);font-weight:500;font-size:15px;cursor:pointer;text-align:left;transition:all .2s}
+.nv i{width:20px;text-align:center}.nv:hover{background:var(--slate-100);color:var(--blue)}
+.nv.on{background:var(--grad);color:#fff;box-shadow:0 10px 20px -8px rgba(37,99,235,.5)}
+.bdg{margin-left:auto;background:var(--red);color:#fff;border-radius:999px;font-size:11px;padding:1px 8px;font-weight:700}
+.sfoot{display:grid;gap:8px;padding-top:14px;border-top:1px solid var(--slate-200)}
+.top{display:flex;align-items:center;gap:14px;padding:16px 28px;position:sticky;top:0;background:rgba(248,250,252,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--slate-200);z-index:50}
+.top h1{font-size:22px}#acts{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.burger{display:none;background:none;border:none;font-size:22px;color:var(--slate-900);cursor:pointer}
+#view{padding:28px;max-width:1100px}
+.shade{display:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{padding:9px 16px;border-radius:999px;border:1.5px solid var(--slate-200);background:#fff;color:var(--slate-600);font-weight:600;font-size:14px;cursor:pointer;transition:all .2s}
+.tab:hover{border-color:var(--blue);color:var(--blue)}.tab.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-bottom:22px}
+.stat{background:#fff;border:1px solid var(--slate-200);border-radius:16px;padding:20px 16px;box-shadow:var(--shadow-sm);text-align:center;cursor:pointer;position:relative;overflow:hidden;transition:all .25s}
+.stat::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:0;transition:opacity .3s}
+.stat:hover{transform:translateY(-4px);border-color:transparent}.stat:hover::before{opacity:1}
+.stat>*{position:relative;transition:color .25s}.stat:hover>*{color:#fff!important}
+.stat i{font-size:22px;color:var(--blue)}.stat .v{font-size:28px;font-weight:800;color:var(--slate-900);line-height:1.2;margin-top:6px}.stat .l{font-size:13px;color:var(--slate-500)}
+.it{display:flex;align-items:center;gap:14px;padding:12px;border:1px solid var(--slate-200);border-radius:14px;margin-bottom:10px;background:var(--slate-50);transition:all .2s}.it:hover{border-color:var(--blue);background:#fff}
+.th{width:52px;height:52px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden;font-size:22px;flex-shrink:0;border:1px solid var(--slate-200)}.th img{width:100%;height:100%;object-fit:cover}
+.im{flex:1;min-width:0}.im b{display:block;color:var(--slate-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.im small{display:block;color:var(--slate-500);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{display:flex;gap:6px}.ib button{width:34px;height:34px;border-radius:10px;border:1px solid var(--slate-200);background:#fff;cursor:pointer;color:var(--slate-600);transition:all .2s}.ib button:hover{color:var(--blue);border-color:var(--blue)}.ib .d:hover{color:var(--red);border-color:var(--red)}
+.empty{text-align:center;padding:50px 20px;color:var(--slate-500)}.empty i{font-size:42px;color:var(--slate-300);margin-bottom:10px}
+.msg{border:1px solid var(--slate-200);border-radius:16px;padding:18px;margin-bottom:14px;background:#fff;box-shadow:var(--shadow-sm)}.msg.new{border-left:4px solid var(--blue)}
+.msg .h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}.msg .h b{color:var(--slate-900);font-size:16px}.msg .h span{color:var(--slate-500);font-size:13px}
+.msg .m{color:var(--slate-500);font-size:14px;display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}.msg .t{white-space:pre-wrap;margin-bottom:14px;color:var(--slate-700)}.msg .a{display:flex;gap:8px;flex-wrap:wrap}
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);display:grid;place-items:center;z-index:300;padding:16px;overflow:auto}
+.mb{background:#fff;border-radius:20px;width:100%;max-width:640px;max-height:92vh;overflow:auto;padding:26px;box-shadow:var(--shadow-lg)}
+.mb h3{font-size:20px;margin-bottom:18px}.mf{display:flex;justify-content:flex-end;gap:10px;margin-top:10px}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--emerald);color:#fff;padding:14px 20px;border-radius:14px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;font-weight:600;transform:translateY(120px);opacity:0;transition:all .4s;z-index:400;max-width:90vw}.toast.show{transform:translateY(0);opacity:1}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:fixed;left:-290px;width:270px;transition:left .3s;box-shadow:var(--shadow-lg)}.side.open{left:0}.shade.open{display:block;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:55}.burger{display:block}.top{padding:14px 16px}#view{padding:18px 14px}}
+@media(max-width:700px){.fg{grid-template-columns:1fr}.top h1{font-size:18px}.card{padding:18px}.it{flex-wrap:wrap}.ib{margin-left:auto}}
+</style>
+</head>
+<body>
+
+<div class="login" id="login" hidden>
+  <form class="lbox" id="lf">
+    <a class="logo">Khaled<span>.</span></a>
+    <p class="s">অ্যাডমিন প্যানেলে লগইন করুন</p>
+    <div class="field"><label>ইমেইল</label><input type="email" id="em" required placeholder="admin@example.com" autocomplete="username"></div>
+    <div class="field"><label>পাসওয়ার্ড</label><input type="password" id="pw" required placeholder="••••••••" autocomplete="current-password"></div>
+    <div class="err" id="lerr"></div>
+    <button class="btn btn-primary" style="width:100%" id="lb"><i class="fas fa-right-to-bracket"></i> লগইন</button>
+    <button type="button" class="lnk" id="fg">পাসওয়ার্ড ভুলে গেছেন?</button>
+  </form>
+</div>
+
+<div class="app" id="app" hidden>
+  <aside class="side" id="side">
+    <div class="brand"><a class="logo">Khaled<span>.</span></a><small>অ্যাডমিন প্যানেল</small></div>
+    <nav id="nav"></nav>
+    <div class="sfoot">
+      <a class="btn btn-outline sm" href="index.html" target="_blank"><i class="fas fa-up-right-from-square"></i> সাইট দেখুন</a>
+      <button class="btn btn-outline sm" id="out"><i class="fas fa-right-from-bracket"></i> লগআউট</button>
+    </div>
+  </aside>
+  <div class="shade" id="shade"></div>
+  <main>
+    <header class="top"><button class="burger" id="burger" aria-label="Menu"><i class="fas fa-bars"></i></button><h1 id="ttl"></h1><div id="acts"></div></header>
+    <div id="view"></div>
+  </main>
+</div>
+
+<div class="ov" id="modal" hidden></div>
+<div class="toast" id="toast"><i class="fas fa-circle-check"></i><span id="tmsg"></span></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDqF8hFdKzFhH4NiUFaLxEig64uPiKoqEs",
+  authDomain: "portfolio-30899.firebaseapp.com",
+  databaseURL: "https://portfolio-30899-default-rtdb.firebaseio.com",
+  projectId: "portfolio-30899",
+  storageBucket: "portfolio-30899.firebasestorage.app",
+  messagingSenderId: "11928681533",
+  appId: "1:11928681533:web:170601d5b580e14afc7e54",
+  measurementId: "G-KFP1Z27W05"
+};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(), db=firebase.database();
+const G=[{"id": "g0", "label": "সাধারণ", "icon": "fa-gear", "fields": [{"k": "siteTitle", "l": "ব্রাউজার ট্যাবের টাইটেল (SEO)", "t": "text"}, {"k": "metaDesc", "l": "মেটা ডেসক্রিপশন (SEO)", "t": "area"}, {"k": "waNumber", "l": "হোয়াটসঅ্যাপ নম্বর (দেশের কোড সহ, শুধু সংখ্যা)", "t": "text"}, {"k": "logoText", "l": "লোগো টেক্সট", "t": "text"}, {"k": "ctaText", "l": "হোয়াটসঅ্যাপ বাটনের লেখা", "t": "text"}]}, {"id": "g1", "label": "নেভিগেশন মেনু", "icon": "fa-bars", "fields": [{"k": "nav1", "l": "মেনু: হোম", "t": "text"}, {"k": "nav2", "l": "মেনু: পরিচয়", "t": "text"}, {"k": "nav3", "l": "মেনু: সার্ভিস", "t": "text"}, {"k": "nav4", "l": "মেনু: দক্ষতা", "t": "text"}, {"k": "nav5", "l": "মেনু: প্রজেক্ট", "t": "text"}, {"k": "nav6", "l": "মেনু: ইউটিউব", "t": "text"}, {"k": "nav7", "l": "মেনু: যোগাযোগ", "t": "text"}]}, {"id": "g2", "label": "হিরো সেকশন", "icon": "fa-house", "fields": [{"k": "heroBadge", "l": "ব্যাজ লেখা", "t": "text"}, {"k": "heroTitle", "l": "মূল হেডলাইন", "t": "rich"}, {"k": "heroIntro", "l": "পরিচিতি লেখা", "t": "rich"}, {"k": "heroBtn2", "l": "দ্বিতীয় বাটনের লেখা", "t": "text"}, {"k": "stat1v", "l": "স্ট্যাট 1: সংখ্যা", "t": "text"}, {"k": "stat2v", "l": "স্ট্যাট 2: সংখ্যা", "t": "text"}, {"k": "stat3v", "l": "স্ট্যাট 3: সংখ্যা", "t": "text"}, {"k": "stat1l", "l": "স্ট্যাট 1: লেখা", "t": "text"}, {"k": "stat2l", "l": "স্ট্যাট 2: লেখা", "t": "text"}, {"k": "stat3l", "l": "স্ট্যাট 3: লেখা", "t": "text"}, {"k": "fb1", "l": "ভাসমান ব্যাজ 1", "t": "text"}, {"k": "fb2", "l": "ভাসমান ব্যাজ 2", "t": "text"}, {"k": "fb3", "l": "ভাসমান ব্যাজ 3", "t": "text"}, {"k": "heroImg", "l": "হিরো ছবি (ব্যাকগ্রাউন্ড ছাড়া PNG ভালো)", "t": "img"}]}, {"id": "g3", "label": "আমার পরিচয়", "icon": "fa-user", "fields": [{"k": "aboutKicker", "l": "ছোট ট্যাগ", "t": "text"}, {"k": "aboutTitle", "l": "শিরোনাম", "t": "rich"}, {"k": "aboutStory", "l": "গল্প / বিবরণ", "t": "rich"}, {"k": "yearsBadge", "l": "অভিজ্ঞতা ব্যাজ", "t": "rich"}, {"k": "aboutImg", "l": "পরিচয় সেকশনের ছবি", "t": "img"}]}, {"id": "g4", "label": "সার্ভিস সেকশন", "icon": "fa-rocket", "fields": [{"k": "svcKicker", "l": "ছোট ট্যাগ", "t": "text"}, {"k": "svcTitle", "l": "শিরোনাম", "t": "rich"}, {"k": "svcSub", "l": "উপশিরোনাম", "t": "text"}]}, {"id": "g5", "label": "দক্ষতা সেকশন", "icon": "fa-gears", "fields": [{"k": "skillKicker", "l": "ছোট ট্যাগ", "t": "text"}, {"k": "skillTitle", "l": "শিরোনাম", "t": "rich"}, {"k": "skillSub", "l": "উপশিরোনাম", "t": "text"}]}, {"id": "g6", "label": "প্রজেক্ট সেকশন", "icon": "fa-briefcase", "fields": [{"k": "projKicker", "l": "ছোট ট্যাগ", "t": "text"}, {"k": "projTitle", "l": "শিরোনাম", "t": "rich"}, {"k": "projSub", "l": "উপশিরোনাম", "t": "text"}]}, {"id": "g7", "label": "ইউটিউব সেকশন", "icon": "fa-youtube fab", "fields": [{"k": "ytKicker", "l": "ছোট ট্যাগ", "t": "text"}, {"k": "ytTitle", "l": "শিরোনাম", "t": "rich"}, {"k": "ytDesc", "l": "বিবরণ", "t": "area"}, {"k": "ytBtn", "l": "সাবস্ক্রাইব বাটনের লেখা", "t": "text"}, {"k": "ytLink", "l": "চ্যানেল সাবস্ক্রাইব লিংক", "t": "url"}]}, {"id": "g8", "label": "রিভিউ সেকশন", "icon": "fa-comments", "fields": [{"k": "revKicker", "l": "ছোট ট্যাগ", "t": "text"}, {"k": "revTitle", "l": "শিরোনাম", "t": "rich"}, {"k": "revSub", "l": "উপশিরোনাম", "t": "text"}]}, {"id": "g9", "label": "যোগাযোগ", "icon": "fa-phone", "fields": [{"k": "conKicker", "l": "ছোট ট্যাগ", "t": "text"}, {"k": "conTitle", "l": "শিরোনাম", "t": "rich"}, {"k": "conSub", "l": "উপশিরোনাম", "t": "text"}, {"k": "conHead", "l": "বাম পাশের শিরোনাম", "t": "text"}, {"k": "conLead", "l": "বাম পাশের লেখা", "t": "text"}, {"k": "phone", "l": "ফোন নম্বর", "t": "text"}, {"k": "waText", "l": "হোয়াটসঅ্যাপ (দেখানোর লেখা)", "t": "text"}, {"k": "email", "l": "ইমেইল", "t": "text"}, {"k": "webText", "l": "ওয়েবসাইট (দেখানোর লেখা)", "t": "text"}, {"k": "webUrl", "l": "ওয়েবসাইট লিংক", "t": "url"}, {"k": "address", "l": "ঠিকানা", "t": "text"}, {"k": "formBtn", "l": "ফর্ম বাটনের লেখা", "t": "text"}, {"k": "toastMsg", "l": "সফল বার্তার লেখা", "t": "area"}]}, {"id": "g10", "label": "ফুটার ও সোশ্যাল", "icon": "fa-share-nodes", "fields": [{"k": "footTag", "l": "ফুটার ট্যাগলাইন", "t": "text"}, {"k": "fbUrl", "l": "ফেসবুক লিংক", "t": "url"}, {"k": "ytUrl", "l": "ইউটিউব চ্যানেল লিংক", "t": "url"}, {"k": "liUrl", "l": "লিংকডইন লিংক", "t": "url"}, {"k": "copyright", "l": "কপিরাইট লেখা", "t": "text"}]}], DEF={"settings": {"siteTitle": "খালেদ মাসুদ — WordPress Designer & Digital Marketing Specialist", "metaDesc": "খালেদ মাসুদ - ওয়ার্ডপ্রেস ওয়েব ডিজাইনার ও ডিজিটাল মার্কেটিং স্পেশালিস্ট। ৩৫০+ ক্লায়েন্টের বিশ্বস্ত পার্টনার।", "waNumber": "8801743839807", "logoText": "Khaled", "ctaText": "ফ্রি কনসালটেশন", "nav1": "হোম", "nav2": "পরিচয়", "nav3": "সার্ভিস", "nav4": "দক্ষতা", "nav5": "প্রজেক্ট", "nav6": "ইউটিউব", "nav7": "যোগাযোগ", "heroBadge": "নতুন প্রজেক্টের জন্য উপলব্ধ", "heroTitle": "ডিজিটাল [[ব্র্যান্ড]] তৈরি করি যা সেলস বৃদ্ধি করে", "heroIntro": "আমি **খালেদ মাসুদ** — ওয়ার্ডপ্রেস ও ডিজিটাল মার্কেটিং স্পেশালিস্ট। ৩৫০+ উদ্যোক্তার সাথে কাজ করে ১৫০০+ হাই-কনভার্টিং ল্যান্ডিং পেজ তৈরি করেছি।", "heroBtn2": "প্রজেক্ট দেখুন", "stat1v": "২+ কোটি", "stat2v": "১৪০০+", "stat3v": "অন-টাইম", "stat1l": "মাসিক সেলস", "stat2l": "প্রজেক্ট সম্পন্ন", "stat3l": "ডেলিভারি", "fb1": "WordPress Expert", "fb2": "Meta Ads", "fb3": "৫+ কোটি সেলস", "heroImg": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiziqcmdGyEVA_6jFj2sbvwVAucMNeKoowz7K3u06kkSF9ZbKl3QnI7PKxRz1wHhoKIKFcjC8uouD7xaE6U5dRdD3SVoah4JpMMpnTVK0-RexjVeL7WgBMDLih634On2mdXZ6kaYucBcWsisl8OxmoEwDBlbct-ar_DaKoemcUH993tvvq0fSmshNDzeAWe/s16000/Untitled%20design%20(5).png", "aboutKicker": "আমার পরিচয়", "aboutTitle": "আধুনিক ও কাস্টম [[ওয়েব ডিজাইন]] ও ডিজিটাল গ্রোথ এর গল্প", "aboutStory": "বিগত ৪ বছরে আমি Elementor ও কাস্টম প্লাগইনের সাহায্যে **২০০+ ই-কমার্স**, **১৫০০+ ল্যান্ডিং পেজ**, **১০০+ এজেন্সি সাইট** ও ২০+ কোর্স সেলিং প্ল্যাটফর্ম ডিজাইন করেছি। আমার তৈরি ফানেল থেকে ক্লায়েন্টরা প্রতি মাসে ৫+ কোটি টাকা সেলস জেনারেট করছেন।", "yearsBadge": "৪+ বছর\nঅভিজ্ঞতা", "aboutImg": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhahZYP5UdQKMYaOJzTKV8poCKgygfjGQ0S0dw0zYr_jvo2rMsNNucyydAmDaI1Jcq4aN1nuGI-NmOI5RdO6smdr2M30ZPg1ca1f0jINUsunCAZNPSuab2CpCDCNJiRw819fw0WIynEgJpx6PJe4ku7tgUyhTXCoXR29ch4BRwHr4OSstTOujvrhGE27Thv/s16000/Gemini_Generated_Image_eqaz5jeqaz5jeqaz%20(2).png", "svcKicker": "সার্ভিসসমূহ", "svcTitle": "যেসব [[সেবা]] প্রদান করি", "svcSub": "আপনার ব্যবসায়িক লক্ষ্য পূরণে আমার ৬টি প্রিমিয়াম সার্ভিস", "skillKicker": "টেক স্ট্যাক", "skillTitle": "আমার [[দক্ষতাসমূহ]]", "skillSub": "যে টুলগুলো ব্যবহার করে কাজ করি প্রতিদিন", "projKicker": "পোর্টফোলিও", "projTitle": "সাম্প্রতিক [[প্রজেক্টসমূহ]]", "projSub": "আমার তৈরি কিছু লাইভ ওয়েবসাইট দেখুন", "ytKicker": "ইউটিউব চ্যানেল", "ytTitle": "ফ্রি [[টিউটোরিয়াল]] দেখুন", "ytDesc": "ডিজিটাল মার্কেটিং, প্রফেশনাল ল্যান্ডিং পেজ ডিজাইন এবং ওয়ার্ডপ্রেস ডেভেলপমেন্টের রিয়েল-লাইফ টিউটোরিয়াল দেখতে যুক্ত থাকুন আমাদের সাথে।", "ytBtn": "সাবস্ক্রাইব করুন", "ytLink": "https://www.youtube.com/@khaleditsolution?sub_confirmation=1", "revKicker": "ক্লায়েন্ট রিভিউ", "revTitle": "কী বলছেন [[ক্লায়েন্টরা]]", "revSub": "সন্তুষ্ট ক্লায়েন্টদের কিছু মতামত", "conKicker": "যোগাযোগ", "conTitle": "চলুন একসাথে [[কাজ করি]]", "conSub": "আপনার প্রজেক্ট বা ব্যবসার গ্রোথ নিয়ে কোনো পরিকল্পনা থাকলে নির্দ্বিধায় শেয়ার করতে পারেন।", "conHead": "আজই যোগাযোগ করুন", "conLead": "নিচের যেকোনো মাধ্যমে আমাকে পেতে পারেন।", "phone": "+880 9638-365975", "waText": "+880 1743-839807", "email": "khaleditsolution@outlook.com", "webText": "khaleditsolution.com", "webUrl": "https://khaleditsolution.com/", "address": "গোসাইরহাট, শরীয়তপুর, বাংলাদেশ", "formBtn": "বার্তা পাঠান", "toastMsg": "ধন্যবাদ! আপনার বার্তাটি সফলভাবে পাঠানো হয়েছে। অতিসত্বর আপনার সাথে যোগাযোগ করা হবে।", "footTag": "ওয়ার্ডপ্রেস ডিজাইনার ও ডিজিটাল মার্কেটিং স্পেশালিস্ট", "fbUrl": "https://facebook.com/khaleditsolution", "ytUrl": "https://www.youtube.com/@khaleditsolution", "liUrl": "https://linkedin.com/bdkhaledmasud", "copyright": "© 2025 খালেদ মাসুদ। সর্বস্বত্ব সংরক্ষিত।"}, "lists": {"marquee": [{"t": "১৫০০+ ল্যান্ডিং পেজ"}, {"t": "২০০+ ই-কমার্স সাইট"}, {"t": "৩৫০+ সন্তুষ্ট ক্লায়েন্ট"}, {"t": "৪+ বছরের অভিজ্ঞতা"}], "highlights": [{"title": "মাসে ৫+ কোটি সেলস", "desc": "ক্লায়েন্টদের রিয়েল ট্র্যাক রেকর্ড", "icon": "fa-chart-line"}, {"title": "২০+ কোর্স প্ল্যাটফর্ম", "desc": "এডুটেক ডিজাইন স্পেশালিস্ট", "icon": "fa-graduation-cap"}, {"title": "ফাস্ট ডেলিভারি", "desc": "ডেডলাইনের আগেই হ্যান্ডওভার", "icon": "fa-bolt"}, {"title": "ফ্রি সাপোর্ট", "desc": "ডেলিভারির পর ৩০ দিন লাইভ সাপোর্ট", "icon": "fa-headset"}], "services": [{"icon": "fa-rocket", "title": "ল্যান্ডিং পেজ ডিজাইন", "desc": "হাই-কনভার্টিং সিঙ্গেল প্রোডাক্ট ল্যান্ডিং পেজ যা আপনার সেলস কয়েকগুণ বৃদ্ধি করতে সাহায্য করবে।"}, {"icon": "fa-cart-shopping", "title": "ই-কমার্স ওয়েবসাইট", "desc": "WooCommerce ও Elementor এর প্রফেশনাল ইন্টিগ্রেশন সহ সম্পূর্ণ অনলাইন স্টোর সলিউশন।"}, {"icon": "fa-code", "title": "Laravel ওয়েবসাইট", "desc": "নিখুঁত কোডিং, হাই স্পিড ও ডেটা সিকিউরিটি সমৃদ্ধ কাস্টম লারাভেল ওয়েব এপ্লিকেশন।"}, {"icon": "fa-bullhorn", "title": "Facebook Ads", "desc": "টার্গেটেড কাস্টমার রিচ করতে অ্যাড সেটআপ, পিক্সেল ট্র্যাকিং ও সম্পূর্ণ মার্কেটিং প্ল্যান।"}, {"icon": "fa-magnifying-glass-chart", "title": "YouTube SEO", "desc": "কী-ওয়ার্ড রিসার্চ, এসইও ফ্রেন্ডলি ডেসক্রিপশন ও ভিডিও র‍্যাঙ্ক করানোর আধুনিক কৌশল।"}, {"icon": "fa-briefcase", "title": "পোর্টফোলিও সাইট", "desc": "নিজের ব্র্যান্ডিং তৈরিতে প্রফেশনাল পার্সোনাল ও কর্পোরেট পোর্টফোলিও ওয়েবসাইট।"}], "skills": [{"name": "WordPress", "role": "CMS Development", "level": 95, "icon": "fab fa-wordpress", "color": "#21759b"}, {"name": "Elementor Pro", "role": "Page Builder", "level": 97, "icon": "fas fa-pen-ruler", "color": "#92003b"}, {"name": "WooCommerce", "role": "eCommerce", "level": 92, "icon": "fab fa-shopify", "color": "#7f54b3"}, {"name": "Laravel", "role": "PHP Framework", "level": 60, "icon": "fab fa-laravel", "color": "#ff2d20"}, {"name": "Facebook Ads", "role": "Paid Marketing", "level": 90, "icon": "fab fa-facebook", "color": "#1877f2"}, {"name": "YouTube SEO", "role": "Video Marketing", "level": 88, "icon": "fab fa-youtube", "color": "#ff0000"}, {"name": "Google Ads", "role": "SEM Specialist", "level": 80, "icon": "fab fa-google", "color": "#ea4335"}, {"name": "Digital Marketing", "role": "Growth Strategy", "level": 92, "icon": "fas fa-bullhorn", "color": "#f59e0b"}, {"name": "UI / UX Design", "role": "Figma & Adobe XD", "level": 85, "icon": "fab fa-figma", "color": "#a259ff"}], "projects": [{"title": "Shajbazar Beauty Shop", "category": "WordPress eCommerce", "demo": "https://shajfood.clickthe.shop/", "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEioctl3diN4da77Cga9aa3bas0jEgz6zoG6XMHK6wcv9bv89uWgcGHmIOW9w74TOHN7Z3xi4ta6j6Myvgbfca69s7X7j8cLEWL_44TGC4Y6swQfy8VzYBlJwJlrr-goJQ-Azx2eWHHsoyw6bB3yP4DGzgmSl5lEOEHVZh5VP1Fn-eVIcjhnUt7r2smI0QXc/s16000/1%20(2).png"}, {"title": "Folbitan Fresh Market", "category": "WordPress eCommerce", "demo": "https://folbitan-demo.phpx.shop/", "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiEGDI8p8LuI9iv7hlGbk7n-kValwgsyQ6XgYnSInaWVJAe9yr9amO39CeELpllARQFWa2EZ3wmx3EzG6bSTvyg_VzOS8ilkixpnLEWKpZR7sdAydknVmxubUWSolmv4Po389TaFqnO8Wd1OYFToJimeJTVb9Hxh00IC_ZPJTMR5grcpzaFPqfTaYsutPk/s16000/Folbitan_%E2%80%93_Fresh_Fruit_eCommerce_Template_Backup_File_1.png"}, {"title": "FalaqFood eCommerce", "category": "WordPress eCommerce", "demo": "https://falaqfood-demo.phpx.shop/", "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjaiRjmEbPoVfV5kVX79clXb-RNGAx63KAyXQFDBwdlAFtdc6pStxTG4fuQv8wqri-8Y0sNT7O755u6wUn_u3O-Gd-_VDUqWZrZEI6nm4uGRCw9oOwLQ9ed3nVVLlawVRAjyjytJ4DCfEm4oE6GYv-8Y7YnNIBCfCHf1rzctZnZXtx83xTME8qtv7yecRY/s16000/FalaqFood_Style_eCommerce_Website_Ready_WordPress_Backup_Project.png"}, {"title": "GadgetGhor Tech Store", "category": "WordPress eCommerce", "demo": "https://gadgetghor-demo.phpx.shop/", "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgusYnCO5sNnLm2kyB3W6vMGWxQBPy9eK3sMsOtd1eJmreMJGI3CzC5gU3Gl77Di5ucmSROEjHJBYcvS_ymlPzghBSX_LRF28IRcfT4q_9h8YqXiE_83VmAcUkjmbo4YZskVnSpCVdIXSkQ9WjkiY0u85qk9qZqmtZeyHoHJ3Qw8DhyphenhyphenR0plRmGuuAz6kXw/s16000/gadgetghor_%E2%80%93_Elementor_Gadget_eCommerce_Template_Backup_File.png"}, {"title": "NoorAbaya Burka Store", "category": "WordPress eCommerce", "demo": "https://nooraabaya-demo.phpx.shop/", "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjcJw8ZuuNGI3TnZWkRkYmzKPTxytzJOS4k9pJIqhO8zXbGOyd6bJO-sQaRbpD8JOqVmIzqK2q0yDWVuIZmxKwGiFHwIzD3bVd6baO3GFo2-mG7CaytcnD5nrMbYqpZpgMi8Rg_uXHuTAyqPKBO_zK3c4ggrco1EwHxRU5RIzP5YB10wXiV4V5ZRTLDCrE/s16000/NoorAbaya_%E2%80%93_Elementor_Burka_eCommerce_Template_Backup_File_1.png"}, {"title": "Glamour Boutique Store", "category": "WordPress eCommerce", "demo": "https://glamour-demo.phpx.shop/", "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh86d5K_9EJF1to229RImX6oJzhfRzL-_t3ume2B_ymUPxISmnox6sQZ4tC_fwwB0Pn3z6WYsud49pIb7PPLTstVv-empoB05USOBuSZKEE_6-AfwICm4770upJe22C8Tf-tzK8uGcd5FJE0ydS3Now0RGB4Fv4_NFdHHeIL80MrFP5Sb1efUrgoKmHsEA/s16000/1%20(2).png"}], "reviews": [{"quote": "খালেদ ভাইয়ের তৈরি ই-কমার্স ওয়েবসাইটটি অসাধারণ! পিক্সেল ট্র্যাকিং ও চমৎকার স্পিডের কারণে আমার সেলস অনেক বৃদ্ধি পেয়েছে। রিকমেন্ড করছি।", "name": "আরিফুর রহমান", "role": "উদ্যোক্তা, ঢাকা", "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80"}, {"quote": "চমৎকার ল্যান্ডিং পেজ ডিজাইন। রেসপন্স স্পিড অনেক ভালো আর পেজের কনভার্সন রেট এক কথায় দুর্দান্ত! ওনার ব্যবহার খুবই অমায়িক।", "name": "তাসলিমা সুলতানা", "role": "বিউটি শপ ওনার, চট্টগ্রাম", "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&h=120&q=80"}, {"quote": "ক্লিন কোড ও সুপার ফাস্ট ওয়েবসাইট। প্রফেশনালভাবে খুবই অল্প সময়ে কাজ সম্পন্ন করেছেন। ওনার টেকনিক্যাল নলেজ অসাধারণ।", "name": "মাহবুবুল আলম", "role": "আইটি কনসালটেন্ট, রাজশাহী", "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=80"}, {"quote": "আমি ফেসবুক বিজ্ঞাপনের কাজের জন্য ওনাকে হায়ার করেছিলাম। ওনার স্ট্র্যাটেজির কারণে অনেক কম খরচে আমাদের সর্বোচ্চ সেল এসেছে।", "name": "রফিকুল ইসলাম", "role": "ফ্যাশন ব্র্যান্ড ওনার, খুলনা", "avatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=120&h=120&q=80"}, {"quote": "ওয়ার্ডপ্রেসের যেকোনো স্পিড অপ্টিমাইজেশন ও সিকিউরিটি ইস্যুর জন্য খালেদ ভাই সেরা। ওনার তৈরি সাইট এখন বিদ্যুতের গতিতে লোড হয়।", "name": "সাদিয়া আফরিন", "role": "এজেন্সি ডিরেক্টর, সিলেট", "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=80"}, {"quote": "আমার অনলাইন কোর্সের প্ল্যাটফর্মটি ওনার হাত দিয়ে তৈরি। চমৎকার মেম্বারশিপ ডিজাইন ও স্বয়ংক্রিয় পেমেন্ট গেটওয়ে সিস্টেম দারুণ ছিল।", "name": "তানভীর আহমেদ", "role": "অনলাইন ইনস্ট্রাক্টর, কুমিল্লা", "avatar": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120&h=120&q=80"}], "videos": [{"url": "wnNoqnKZ5Hs"}, {"url": "uy74e_SXnL8"}, {"url": "SBc45mQzWhQ"}, {"url": "r5xqDKV2c-0"}, {"url": "yAebJSxRZnU"}, {"url": "bXBmbeSVMeU"}]}};
+const F=(k,l,t='text',x={})=>({k,l,t,...x});
+const LISTS=[
+ {id:'highlights',l:'হাইলাইট বক্স',i:'fa-star',t:'title',s:'desc',ic:'icon',pre:'fas ',f:[F('title','শিরোনাম'),F('desc','ছোট বিবরণ'),F('icon','আইকন','icon',{pre:'fas ',h:'Font Awesome নাম, যেমন fa-bolt'})]},
+ {id:'services',l:'সার্ভিস',i:'fa-rocket',t:'title',s:'desc',ic:'icon',pre:'fas ',f:[F('title','সার্ভিসের নাম'),F('icon','আইকন','icon',{pre:'fas ',h:'Font Awesome নাম, যেমন fa-rocket'}),F('desc','বিবরণ','area')]},
+ {id:'skills',l:'দক্ষতা',i:'fa-gears',t:'name',s:'role',ic:'icon',pre:'',f:[F('name','নাম'),F('role','ক্যাটাগরি'),F('level','দক্ষতা (০-১০০ %)','num'),F('color','রঙ','color'),F('icon','আইকন ক্লাস','icon',{pre:'',h:'পুরো ক্লাস লিখুন, যেমন fab fa-wordpress অথবা fas fa-bullhorn'})]},
+ {id:'projects',l:'প্রজেক্ট',i:'fa-briefcase',t:'title',s:'category',img:'image',f:[F('title','প্রজেক্টের নাম'),F('category','ক্যাটাগরি'),F('demo','লাইভ ডেমো লিংক','url'),F('image','প্রজেক্টের ছবি','img')]},
+ {id:'videos',l:'ইউটিউব ভিডিও',i:'fa-youtube fab',t:'url',yt:1,f:[F('url','ইউটিউব ভিডিও লিংক বা ID',"text",{h:'যেমন https://www.youtube.com/watch?v=xxxxxxxxxxx'})]},
+ {id:'reviews',l:'ক্লায়েন্ট রিভিউ',i:'fa-comments',t:'name',s:'role',img:'avatar',f:[F('name','ক্লায়েন্টের নাম'),F('role','পদবি / শহর'),F('quote','মতামত','area'),F('avatar','ক্লায়েন্টের ছবি','img'),F('rating','রেটিং (১-৫)','num')]},
+ {id:'marquee',l:'চলমান ব্যানার',i:'fa-arrows-left-right',t:'t',f:[F('t','টেক্সট')]}
+];
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+let S={},L={},MSG=[],ST={},cur='dash';
+const toast=(m,bad)=>{const t=$('#toast');$('#tmsg').textContent=m;t.style.background=bad?'#ef4444':'';t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3200)};
+const fail=e=>toast('সেভ হয়নি: '+(e.code||e.message)+' — ডেটাবেস রুলস চেক করুন',1);
+const ytid=u=>{const m=String(u||'').match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:String(u||'').trim()};
+
+function load(v){v=v||{};S={...DEF.settings,...(v.settings||{})};L={};LISTS.forEach(x=>{const d=v.lists&&v.lists[x.id];L[x.id]=d&&typeof d.n==='number'?Object.values(d.items||{}):clone(DEF.lists[x.id])})}
+const saveSet=()=>db.ref('site/settings').set(S);
+const saveList=x=>db.ref('site/lists/'+x.id).set({n:L[x.id].length,items:clone(L[x.id])});
+const saveAll=()=>{const l={};LISTS.forEach(x=>l[x.id]={n:L[x.id].length,items:clone(L[x.id])});return db.ref('site').set({settings:S,lists:l})};
+
+/* fields */
+function fld(f,v,p){const id=p+f.k,x=esc(v),h=f.h?`<small>${f.h}</small>`:'';let c,full='';
+ if(f.t==='area'||f.t==='rich'){c=`<textarea id="${id}" rows="${f.t==='rich'?4:3}">${x}</textarea>`;full=' full'}
+ else if(f.t==='num')c=`<input id="${id}" type="number" min="0" max="100" value="${x}">`;
+ else if(f.t==='color')c=`<input id="${id}" class="clr" type="color" value="${x||'#2563eb'}">`;
+ else if(f.t==='img'){full=' full';c=`<div class="imgf"><img id="${id}_p" src="${x}" alt=""><div class="imgc"><input id="${id}" data-pv="${id}_p" value="${x}" placeholder="ছবির লিংক (URL) পেস্ট করুন"><label class="btn btn-outline sm"><i class="fas fa-upload"></i> ছবি আপলোড<input type="file" accept="image/*" hidden data-up="${id}"></label></div></div>`}
+ else if(f.t==='icon')c=`<div class="icf"><span class="icp"><i id="${id}_i" class="${esc((f.pre||'')+v)}"></i></span><input id="${id}" data-ic="${id}_i" data-pre="${f.pre||''}" value="${x}"></div>`;
+ else c=`<input id="${id}" type="${f.t==='url'?'url':'text'}" value="${x}">`;
+ if(f.t==='rich')f={...f};return `<div class="field${full}"><label>${f.l}</label>${c}${f.t==='rich'?'<small>নতুন লাইন = Enter · রঙিন (গ্রেডিয়েন্ট) লেখা = [[লেখা]] · বোল্ড = **লেখা**</small>':h}</div>`}
+function collect(fs,p,o={}){fs.forEach(f=>{const e=$('#'+p+f.k);if(!e)return;o[f.k]=f.t==='num'?Math.min(f.k==='rating'?5:100,Math.max(0,+e.value||0)):e.value.trim()});return o}
+function shrink(file,max){return new Promise((res,rej)=>{const i=new Image,u=URL.createObjectURL(file);i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/webp',.85))};i.onerror=rej;i.src=u})}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.pv)$('#'+t.dataset.pv).src=t.value;if(t.dataset.ic)$('#'+t.dataset.ic).className=t.dataset.pre+t.value});
+document.addEventListener('change',async e=>{const t=e.target;if(!t.dataset.up||!t.files[0])return;try{const d=await shrink(t.files[0],t.dataset.up.includes('hero')||t.dataset.up.includes('about')?900:700),i=$('#'+t.dataset.up);i.value=d;i.dispatchEvent(new Event('input',{bubbles:true}));toast('ছবি যুক্ত হয়েছে — এখন সেভ করুন')}catch(_){toast('ছবিটি পড়া যায়নি',1)}t.value=''});
+
+/* navigation */
+const NAV=[['dash','ড্যাশবোর্ড','fa-gauge'],['set','সাইট সেটিংস','fa-sliders'],...LISTS.map(x=>[x.id,x.l,x.i]),['msg','মেসেজ','fa-inbox'],['stats','ভিজিটর স্ট্যাটস','fa-chart-line'],['bak','ব্যাকআপ ও রিসেট','fa-database']];
+function nav(){$('#nav').innerHTML=NAV.map(n=>`<button class="nv${n[0]===cur?' on':''}" data-go="${n[0]}"><i class="${n[2].includes(' ')?n[2]:'fas '+n[2]}"></i> ${n[1]}${n[0]==='msg'&&unread()?`<span class="bdg">${unread()}</span>`:''}</button>`).join('')}
+const unread=()=>MSG.filter(m=>!m.read).length;
+function go(id){cur=id;nav();$('#side').classList.remove('open');$('#shade').classList.remove('open');$('#acts').innerHTML='';$('#ttl').textContent=NAV.find(n=>n[0]===id)[1];
+ ({dash:vDash,set:vSet,msg:vMsg,stats:vStats,bak:vBak}[id]||(()=>vList(LISTS.find(x=>x.id===id))))();scrollTo(0,0)}
+
+function vDash(){const c=LISTS.map(x=>`<div class="stat" data-go="${x.id}"><i class="${x.i.includes(' ')?x.i:'fas '+x.i}"></i><div class="v">${L[x.id].length}</div><div class="l">${x.l}</div></div>`).join('');
+ $('#view').innerHTML=`<div class="card"><h3>স্বাগতম 👋</h3><p class="d">এখান থেকে আপনার পোর্টফোলিও ওয়েবসাইটের সবকিছু নিয়ন্ত্রণ করতে পারবেন। বাম মেনু থেকে যে অংশ বদলাতে চান সেটি বেছে নিন — সেভ করলেই সাইটে পরিবর্তন লাইভ হবে।</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" data-go="set"><i class="fas fa-sliders"></i> সাইট সেটিংস</button><a class="btn btn-outline" href="index.html" target="_blank"><i class="fas fa-up-right-from-square"></i> সাইট দেখুন</a></div></div>
+ <div class="grid"><div class="stat" data-go="stats"><i class="fas fa-eye"></i><div class="v">${ST.total||0}</div><div class="l">মোট ভিউ (আজ ${dk(ST.daily)[29][1]})</div></div><div class="stat" data-go="msg"><i class="fas fa-inbox"></i><div class="v">${unread()}</div><div class="l">নতুন মেসেজ (মোট ${MSG.length})</div></div>${c}</div>`}
+
+function vSet(){$('#acts').innerHTML='<button class="btn btn-primary" id="sv"><i class="fas fa-floppy-disk"></i> সেভ করুন</button>';
+ $('#view').innerHTML=`<div class="tabs">${G.map((g,i)=>`<button class="tab${i?'':' on'}" data-tab="${g.id}"><i class="fas ${g.icon}"></i> ${g.label}</button>`).join('')}</div>`+
+ G.map((g,i)=>`<section class="card" id="g_${g.id}" ${i?'hidden':''}><h3>${g.label}</h3><div class="fg" style="margin-top:14px">${g.fields.map(f=>fld(f,S[f.k]??'','f_')).join('')}</div></section>`).join('')+'<button class="btn btn-primary" id="sv2"><i class="fas fa-floppy-disk"></i> সেভ করুন</button>'}
+function doSet(){const o=collect(G.flatMap(g=>g.fields),'f_');if(o.waNumber)o.waNumber=o.waNumber.replace(/\D/g,'');Object.assign(S,o);saveSet().then(()=>toast('সেভ হয়েছে — সাইটে লাইভ ✅')).catch(fail)}
+
+const th=(x,it)=>x.img?`<div class="th"><img src="${esc(it[x.img])}" alt=""></div>`:x.yt?`<div class="th"><img src="https://i.ytimg.com/vi/${esc(ytid(it.url))}/mqdefault.jpg" alt=""></div>`:x.ic?`<div class="th" style="${x.id==='skills'?`color:${esc(it.color)}`:'color:var(--blue)'}"><i class="${esc(x.pre+it[x.ic])}"></i></div>`:'<div class="th"><i class="fas fa-font" style="color:var(--slate-400)"></i></div>';
+function vList(x){$('#acts').innerHTML='<button class="btn btn-primary" data-add="1"><i class="fas fa-plus"></i> নতুন যোগ করুন</button>';const a=L[x.id];
+ $('#view').innerHTML=`<div class="card">${a.length?a.map((it,i)=>`<div class="it">${th(x,it)}<div class="im"><b>${esc(it[x.t])||'(শিরোনাম নেই)'}</b>${x.s?`<small>${esc(it[x.s])}</small>`:''}</div><div class="ib"><button data-a="up" data-i="${i}" title="উপরে" ${i?'':'disabled'}><i class="fas fa-arrow-up"></i></button><button data-a="dn" data-i="${i}" title="নিচে" ${i<a.length-1?'':'disabled'}><i class="fas fa-arrow-down"></i></button><button data-a="ed" data-i="${i}" title="এডিট"><i class="fas fa-pen"></i></button><button class="d" data-a="del" data-i="${i}" title="মুছুন"><i class="fas fa-trash"></i></button></div></div>`).join(''):'<div class="empty"><i class="fas fa-folder-open"></i><p>এখনো কিছু যোগ করা হয়নি। ওপরের "নতুন যোগ করুন" বাটনে ক্লিক করুন।</p></div>'}</div>`}
+function edit(x,i){const it=i<0?{level:80,color:'#2563eb',rating:5,icon:x.pre==='fas '?'fa-star':'fas fa-star'}:L[x.id][i],m=$('#modal');
+ m.innerHTML=`<div class="mb"><h3>${i<0?'নতুন যোগ করুন':'এডিট করুন'} — ${x.l}</h3><div class="fg">${x.f.map(f=>fld(f,it[f.k]??'','m_')).join('')}</div><div class="mf"><button class="btn btn-outline" data-close="1">বাতিল</button><button class="btn btn-primary" id="ms"><i class="fas fa-floppy-disk"></i> সেভ করুন</button></div></div>`;m.hidden=false;
+ $('#ms').onclick=()=>{const o=collect(x.f,'m_',{...it});if(!String(o[x.t]||'').trim())return toast('প্রথম ঘরটি পূরণ করুন',1);i<0?L[x.id].push(o):L[x.id][i]=o;saveList(x).then(()=>{toast('সেভ হয়েছে — সাইটে লাইভ ✅');m.hidden=true;vList(x)}).catch(fail)}}
+function act(x,a,i){const A=L[x.id];if(a==='ed')return edit(x,i);if(a==='del'){if(!confirm('সত্যিই মুছে ফেলতে চান?'))return;A.splice(i,1)}else{const j=a==='up'?i-1:i+1;[A[i],A[j]]=[A[j],A[i]]}saveList(x).then(()=>{toast('আপডেট হয়েছে ✅');vList(x)}).catch(fail)}
+
+/* messages */
+const wa=p=>{p=String(p||'').replace(/\D/g,'');return p.startsWith('01')?'88'+p:p};
+function vMsg(){$('#acts').innerHTML=unread()?'<button class="btn btn-outline" data-a2="all"><i class="fas fa-check-double"></i> সব পড়া হয়েছে</button>':'';
+ $('#view').innerHTML=MSG.length?MSG.map(m=>`<div class="msg${m.read?'':' new'}"><div class="h"><b>${esc(m.name)}${m.read?'':' <span class="bdg">নতুন</span>'}</b><span>${m.ts?new Date(m.ts).toLocaleString('bn-BD'):''}</span></div><div class="m"><span><i class="fas fa-phone"></i> ${esc(m.phone)}</span><span><i class="fas fa-envelope"></i> ${esc(m.email)}</span>${m.service?`<span><i class="fas fa-tag"></i> ${esc(m.service)}</span>`:''}</div><div class="t">${esc(m.message)}</div><div class="a"><a class="btn btn-primary sm" target="_blank" href="https://wa.me/${wa(m.phone)}"><i class="fab fa-whatsapp"></i> হোয়াটসঅ্যাপ</a><a class="btn btn-outline sm" href="tel:${esc(m.phone)}"><i class="fas fa-phone"></i> কল</a><a class="btn btn-outline sm" href="mailto:${esc(m.email)}"><i class="fas fa-envelope"></i> ইমেইল</a><button class="btn btn-outline sm" data-m="rd" data-id="${m.id}"><i class="fas fa-${m.read?'envelope':'envelope-open'}"></i> ${m.read?'অপঠিত করুন':'পড়া হয়েছে'}</button><button class="btn btn-red sm" data-m="del" data-id="${m.id}"><i class="fas fa-trash"></i> মুছুন</button></div></div>`).join(''):'<div class="card empty"><i class="fas fa-inbox"></i><p>এখনো কোনো মেসেজ আসেনি। ওয়েবসাইটের কন্টাক্ট ফর্ম থেকে আসা বার্তা এখানে দেখা যাবে।</p></div>'}
+
+
+/* visitors */
+const dk=o=>{const r=[];for(let i=29;i>=0;i--){const d=new Date(Date.now()+216e5-i*864e5).toISOString().slice(0,10);r.push([d,(o||{})[d]||0])}return r};
+function vStats(){const v=dk(ST.daily),u=dk(ST.dailyU),sum=(a,n)=>a.slice(-n).reduce((s,x)=>s+x[1],0),mx=Math.max(1,...v.map(x=>x[1])),
+ c=(i,n,l)=>`<div class="stat" style="cursor:default"><i class="fas ${i}"></i><div class="v">${n}</div><div class="l">${l}</div></div>`;
+ $('#view').innerHTML=`<div class="grid">${c('fa-eye',ST.total||0,'মোট ভিউ')}${c('fa-users',ST.unique||0,'মোট ইউনিক ভিজিটর')}${c('fa-sun',v[29][1],'আজকের ভিউ')}${c('fa-user-check',u[29][1],'আজকের ইউনিক ভিজিটর')}${c('fa-calendar-week',sum(v,7),'শেষ ৭ দিনের ভিউ')}${c('fa-calendar',sum(v,30),'শেষ ৩০ দিনের ভিউ')}</div>
+ <div class="card"><h3>শেষ ৩০ দিনের ভিউ</h3><p class="d">বারের উপর মাউস রাখলে (মোবাইলে ট্যাপ করলে) তারিখ ও সংখ্যা দেখা যাবে।</p><div style="display:flex;align-items:flex-end;gap:4px;height:180px">${v.map(x=>`<div title="${x[0]}: ${x[1]} ভিউ" style="flex:1;height:${Math.max(2,x[1]/mx*100)}%;background:var(--grad);border-radius:6px 6px 0 0"></div>`).join('')}</div></div>
+ <div class="card"><h3>দিন অনুযায়ী তালিকা</h3><p class="d">তারিখ বাংলাদেশ সময় অনুযায়ী।</p>${v.slice().reverse().map((x,i)=>`<div class="it"><div class="im"><b>${x[0]}</b></div><div><b>${x[1]}</b> ভিউ · ${u[29-i][1]} ইউনিক</div></div>`).join('')}</div>`}
+
+/* backup */
+function vBak(){$('#view').innerHTML=`<div class="card"><h3>ব্যাকআপ ডাউনলোড</h3><p class="d">সাইটের সব কনটেন্ট একটি ফাইলে সংরক্ষণ করুন।</p><button class="btn btn-primary" data-b="exp"><i class="fas fa-download"></i> ব্যাকআপ নামান</button></div>
+ <div class="card"><h3>ব্যাকআপ থেকে রিস্টোর</h3><p class="d">আগে নামানো ব্যাকআপ ফাইল আপলোড করলে বর্তমান কনটেন্ট বদলে যাবে।</p><label class="btn btn-outline"><i class="fas fa-upload"></i> ব্যাকআপ ফাইল বেছে নিন<input type="file" accept=".json" hidden data-b="imp"></label></div>
+ <div class="card"><h3>ডিফল্টে ফিরে যান</h3><p class="d">সাইটের সব কনটেন্ট প্রথম অবস্থায় ফিরিয়ে আনবে। মেসেজ মুছবে না।</p><button class="btn btn-red" data-b="rst"><i class="fas fa-rotate-left"></i> ডিফল্ট রিসেট</button></div>`}
+const done=()=>saveAll().then(()=>{toast('সম্পন্ন হয়েছে ✅');go(cur)}).catch(fail);
+
+/* events */
+document.addEventListener('click',e=>{const t=e.target.closest('button,.stat,a');if(!t)return;const d=t.dataset,x=LISTS.find(y=>y.id===cur);
+ if(d.go)go(d.go);else if(d.tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b===t));G.forEach(g=>$('#g_'+g.id).hidden=g.id!==d.tab)}
+ else if(t.id==='sv'||t.id==='sv2')doSet();else if(d.add)edit(x,-1);else if(d.a)act(x,d.a,+d.i);else if(d.close)$('#modal').hidden=true;
+ else if(d.m==='rd'){const m=MSG.find(y=>y.id===d.id);db.ref('messages/'+d.id+'/read').set(!m.read)}
+ else if(d.m==='del'){if(confirm('মেসেজটি মুছে ফেলবেন?'))db.ref('messages/'+d.id).remove()}
+ else if(d.a2){MSG.filter(m=>!m.read).forEach(m=>db.ref('messages/'+m.id+'/read').set(true))}
+ else if(d.b==='exp'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({settings:S,lists:L},null,1)],{type:'application/json'}));a.download='portfolio-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click()}
+ else if(d.b==='rst'){if(confirm('সব কনটেন্ট ডিফল্টে ফিরে যাবে। নিশ্চিত?')){S=clone(DEF.settings);L=clone(DEF.lists);done()}}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.b!=='imp'||!t.files[0])return;const r=new FileReader;r.onload=()=>{try{const j=JSON.parse(r.result);if(!j.settings||!j.lists)throw 0;S={...DEF.settings,...j.settings};LISTS.forEach(x=>L[x.id]=Array.isArray(j.lists[x.id])?j.lists[x.id]:clone(DEF.lists[x.id]));done()}catch(_){toast('ফাইলটি সঠিক ব্যাকআপ নয়',1)}};r.readAsText(t.files[0]);t.value=''});
+$('#modal').addEventListener('mousedown',e=>{if(e.target.id==='modal')e.target.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').hidden=true});
+$('#burger').onclick=()=>{$('#side').classList.add('open');$('#shade').classList.add('open')};
+$('#shade').onclick=()=>{$('#side').classList.remove('open');$('#shade').classList.remove('open')};
+$('#out').onclick=()=>auth.signOut();
+
+/* auth */
+const ERR={'auth/invalid-credential':'ইমেইল বা পাসওয়ার্ড ভুল','auth/wrong-password':'পাসওয়ার্ড ভুল','auth/user-not-found':'এই ইমেইলে কোনো অ্যাকাউন্ট নেই','auth/invalid-email':'ইমেইল সঠিক নয়','auth/too-many-requests':'অনেকবার চেষ্টা হয়েছে, কিছুক্ষণ পর আবার চেষ্টা করুন','auth/network-request-failed':'ইন্টারনেট সংযোগ চেক করুন','auth/operation-not-allowed':'Firebase এ Email/Password লগইন চালু করুন'};
+$('#lf').onsubmit=e=>{e.preventDefault();$('#lerr').textContent='';$('#lb').disabled=true;auth.signInWithEmailAndPassword($('#em').value.trim(),$('#pw').value).catch(er=>$('#lerr').textContent=ERR[er.code]||'লগইন ব্যর্থ: '+er.code).finally(()=>$('#lb').disabled=false)};
+$('#fg').onclick=()=>{const m=$('#em').value.trim();if(!m)return $('#lerr').textContent='প্রথমে ইমেইল ঘরে আপনার ইমেইল লিখুন';auth.sendPasswordResetEmail(m).then(()=>{$('#lerr').textContent='';toast('পাসওয়ার্ড রিসেট লিংক ইমেইলে পাঠানো হয়েছে')}).catch(er=>$('#lerr').textContent=ERR[er.code]||er.code)};
+auth.onAuthStateChanged(u=>{$('#login').hidden=!!u;$('#app').hidden=!u;
+ if(!u){db.ref('messages').off();db.ref('stats').off();return}
+ db.ref('site').once('value').then(s=>{load(s.val());go('dash')}).catch(er=>{load(null);go('dash');toast('ডেটা লোড হয়নি: '+er.code,1)});
+ db.ref('stats').on('value',s=>{ST=s.val()||{};if(cur==='stats')vStats();if(cur==='dash')vDash()},()=>{});
+ db.ref('messages').on('value',s=>{MSG=[];s.forEach(c=>{MSG.push({id:c.key,...c.val()})});MSG.sort((a,b)=>(b.ts||0)-(a.ts||0));nav();if(cur==='msg')vMsg();if(cur==='dash')vDash()},er=>toast('মেসেজ লোড হয়নি: '+er.code,1))});
+</script>
+</body>
+</html>
