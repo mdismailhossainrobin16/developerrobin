@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>অ্যাপ ডাউনলোড</title>
+<link rel="icon" id="favicon" href="data:,">
+<style>
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+:root{
+  --bg:#f3f6f4; --surface:#ffffff; --ink:#14201b; --muted:#5b6b63;
+  --line:#d9e2dd; --accent:#0f7a5a; --accent-ink:#ffffff; --soft:#e3f1ec; --glow:#0f7a5a; --glow2:#7be0c0;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1512; --surface:#16211c; --ink:#e8f1ed; --muted:#93a59c;
+        --line:#26362f; --accent:#3ecf9c; --accent-ink:#06231a; --soft:#1b2c25; --glow:#3ecf9c; --glow2:#1b6e52;}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;
+  font-family:"Hind Siliguri","Noto Sans Bengali","Segoe UI",system-ui,sans-serif;
+  line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:860px;width:100%;margin:0 auto;padding:20px 18px 40px;flex:1}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:8px 0 28px;color:var(--muted);font-size:.95rem}
+header.top a{text-decoration:none;border-bottom:1px solid var(--line)}
+
+.hero{display:flex;gap:26px;align-items:center;background:var(--surface);
+  border:1px solid var(--line);border-radius:28px;padding:30px}
+.icon{width:132px;height:132px;border-radius:30px;flex:none;object-fit:cover;background:var(--soft);border:1px solid var(--line)}
+.hero h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.2;margin-bottom:6px}
+.hero .tag{color:var(--muted);font-size:1.05rem;margin-bottom:18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.meta span{background:var(--soft);border-radius:999px;padding:3px 13px;font-size:.88rem}
+
+section{margin-top:34px}
+h2{font-size:1.3rem;margin-bottom:14px}
+.rows{display:grid;gap:14px}
+
+/* চিকন ঘুরন্ত বর্ডার অ্যানিমেশন */
+.row{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  background:var(--surface);border-radius:18px;padding:16px 20px;isolation:isolate}
+.row::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;z-index:-1;
+  background:conic-gradient(from var(--a),transparent 0 55%,var(--glow2) 75%,var(--glow) 90%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  animation:spin 3.2s linear infinite}
+.row::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid var(--line);z-index:-2}
+@keyframes spin{to{--a:360deg}}
+.row b{display:block;word-break:break-all}
+.row small{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 22px;border-radius:12px;
+  font:inherit;font-weight:600;text-decoration:none;background:var(--accent);color:var(--accent-ink)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,.soc a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.note{color:var(--muted);font-size:.92rem;margin-top:12px}
+
+footer{text-align:center;color:var(--muted);padding:26px 18px 34px;border-top:1px solid var(--line)}
+footer .dev{font-size:1rem;margin-bottom:12px}
+footer .dev b{color:var(--ink)}
+.soc{display:flex;justify-content:center;gap:12px}
+.soc a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--ink);transition:transform .2s}
+.soc a:hover{transform:translateY(-3px)}
+.soc svg{width:20px;height:20px;fill:currentColor}
+
+@media (max-width:560px){
+  .hero{flex-direction:column;text-align:center;padding:24px 18px}
+  .meta{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.row::before{animation:none;background:var(--glow)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <strong id="brand"></strong>
+    <a id="repoLink" href="#" target="_blank" rel="noopener">New</a>
+  </header>
+
+  <div class="hero">
+    <img class="icon" id="appIcon" alt="অ্যাপ আইকন">
+    <div>
+      <h1 id="appName"></h1>
+      <p class="tag" id="appTag"></p>
+      <div class="meta" id="meta"></div>
+    </div>
+  </div>
+
+  <section>
+    <h2>ডাউনলোড</h2>
+    <div class="rows" id="files"></div>
+    <p class="note" id="fileNote"></p>
+  </section>
+</div>
+
+<footer>
+  <p class="dev">Developer <b id="devName"></b></p>
+  <div class="soc" id="soc"></div>
+</footer>
+
+<script>
+/* ============================================================
+   ✏️ শুধু এই CONFIG অংশটুকু এডিট করুন — বাকি কিছু বদলাতে হবে না
+   ============================================================ */
+const CONFIG = {
+  // --- অ্যাপের তথ্য ---
+  name: "Smart Bangla Calendar",
+  tagline: "সহজ, দ্রুত এবং বিজ্ঞাপনমুক্ত",
+  version: "4.3.0",
+  size: "2.3 MB",
+  platform: "Android 6.0+",
+
+  // --- আইকন URL (সরাসরি ছবির লিংক, PNG/JPG/SVG) ---
+  iconUrl: "https://i.postimg.cc/2j1mJCz4/file-000000007afc8210bfd5044a0db13eb0.png",
+
+  // --- GitHub Repository (owner/repo ফরম্যাটে) ---
+  githubRepo: "mdismailhossainrobin16/RG-Movie-",
+
+  // --- ডাউনলোড সিস্টেম ---
+  // true  = GitHub-এর সর্বশেষ Release থেকে ফাইল অটো লোড হবে (APK ইত্যাদি)
+  // false = শুধু নিচের manualDownloads ব্যবহার হবে
+  autoFromGitHubRelease: false,
+
+  // সরাসরি ডাউনলোড লিংক (অতিরিক্ত বা Release ছাড়া)
+  manualDownloads: [
+    { label: "Android APK", url: "https://github.com/mdismailhossainrobin16/RG-Movie-/releases/download/1.8.0/base.apk", size: "2.3 MB" },
+  ],
+
+  // --- ডেভেলপার ---
+  developer: {
+    name: "Robin",
+    facebook: "https://www.facebook.com/share/1JBv1uezFT/",   // খালি "" রাখলে আইকন হাইড হবে
+    telegram: "https://t.me/Dev_Robin"           // খালি "" রাখলে আইকন হাইড হবে
+  }
+};
+/* ============================================================ */
+
+const $ = id => document.getElementById(id);
+const repoUrl = `https://github.com/${CONFIG.githubRepo}`;
+
+function fmtSize(b){
+  if(!b) return "";
+  const mb = b/1048576;
+  return mb >= 1 ? mb.toFixed(1)+" MB" : Math.max(1,Math.round(b/1024))+" KB";
+}
+
+function renderFiles(list){
+  const box = $("files");
+  box.innerHTML = "";
+  if(!list.length){
+    box.innerHTML = '<div class="row"><span>এখনো কোনো ডাউনলোড ফাইল যোগ করা হয়নি।</span></div>';
+    return;
+  }
+  list.forEach(f=>{
+    const row = document.createElement("div");
+    row.className = "row";
+    const info = document.createElement("div");
+    const b = document.createElement("b"); b.textContent = f.label;
+    const s = document.createElement("small"); s.textContent = f.size || "";
+    info.append(b, s);
+    const a = document.createElement("a");
+    a.className = "btn"; a.href = f.url; a.textContent = "ডাউনলোড"; a.rel = "noopener";
+    row.append(info, a);
+    box.append(row);
+  });
+}
+
+async function loadRelease(){
+  const manual = CONFIG.manualDownloads.map(d=>({label:d.label,url:d.url,size:d.size||""}));
+  if(!CONFIG.autoFromGitHubRelease){ renderFiles(manual); return; }
+  try{
+    const r = await fetch(`https://api.github.com/repos/${CONFIG.githubRepo}/releases/latest`);
+    if(!r.ok) throw new Error(r.status);
+    const rel = await r.json();
+    const assets = (rel.assets||[]).map(a=>({
+      label:a.name, url:a.browser_download_url,
+      size:fmtSize(a.size)+(a.download_count!=null?` · ${a.download_count} বার ডাউনলোড`:"")
+    }));
+    renderFiles([...assets, ...manual]);
+    if(!assets.length && !manual.length)
+      $("fileNote").textContent = "রিলিজে কোনো ফাইল নেই। GitHub Release-এ APK আপলোড করুন।";
+  }catch(e){
+    renderFiles(manual);
+    $("fileNote").textContent = "GitHub Release লোড করা যায়নি।";
+  }
+}
+
+const ICONS = {
+  facebook:'<svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8S15.6 3.6 14.4 3.6c-2.600 0-4.2 1.5-4.2 4.3v2.6H7.4v3.3h2.8V22h3.3z"/></svg>',
+  telegram:'<svg viewBox="0 0 24 24"><path d="M21.900 4.300 18.700 19.500c-.2 1-.9 1.300-1.700.8l-4.800-3.600-2.300 2.200c-.3.300-.5.500-1 .5l.4-4.900 8.900-8c.4-.3-.1-.5-.6-.2L6.600 13 1.900 11.500c-1-.3-1-1 .2-1.500L20.400 2.900c.9-.3 1.700.2 1.500 1.400z"/></svg>'
+};
+
+function init(){
+  document.title = CONFIG.name + " — ডাউনলোড";
+  $("brand").textContent = CONFIG.name;
+  $("appName").textContent = CONFIG.name;
+  $("appTag").textContent = CONFIG.tagline;
+  $("appIcon").src = CONFIG.iconUrl;
+  $("favicon").href = CONFIG.iconUrl;
+  $("repoLink").href = repoUrl;
+  [CONFIG.version&&"ভার্সন "+CONFIG.version, CONFIG.size, CONFIG.platform].filter(Boolean).forEach(t=>{
+    const s = document.createElement("span"); s.textContent = t; $("meta").append(s);
+  });
+
+  $("devName").textContent = CONFIG.developer.name;
+  ["facebook","telegram"].forEach(k=>{
+    const url = CONFIG.developer[k];
+    if(!url) return;
+    const a = document.createElement("a");
+    a.href = url; a.target = "_blank"; a.rel = "noopener";
+    a.setAttribute("aria-label", k); a.innerHTML = ICONS[k];
+    $("soc").append(a);
+  });
+  loadRelease();
+}
+init();
+</script>
+</body>
+</html>
